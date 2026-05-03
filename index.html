@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Мемный ответ заказчику | Генератор от диджитал-страдальца</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #1a1e2b 0%, #2a2035 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      margin: 0;
+    }
+
+    .generator-card {
+      max-width: 750px;
+      width: 100%;
+      background: rgba(22, 25, 35, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 3.5rem;
+      padding: 2.2rem 2rem;
+      box-shadow: 0 30px 55px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 215, 150, 0.18);
+      color: #f0e9dd;
+      transition: all 0.2s ease;
+    }
+
+    h1 {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: -0.3px;
+      margin-bottom: 1.8rem;
+      color: #ffd78b;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      border-bottom: 2px dashed #ffb34750;
+      padding-bottom: 0.8rem;
+    }
+    h1 span {
+      font-size: 2.2rem;
+      filter: drop-shadow(0 6px 6px #00000050);
+    }
+
+    .slider-group {
+      background: #0f111ab0;
+      border-radius: 2.5rem;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 1.8rem;
+      backdrop-filter: blur(8px);
+      border: 1px solid #ffffff15;
+    }
+
+    .slider-item {
+      margin-bottom: 1.4rem;
+    }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: #ddc7a2;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-size: 0.9rem;
+    }
+    input[type=range] {
+      width: 100%;
+      accent-color: #f7b05e;
+      height: 10px;
+      border-radius: 10px;
+      background: #2e253b;
+    }
+
+    .radio-section {
+      background: #0f111ab0;
+      border-radius: 2.5rem;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(8px);
+      border: 1px solid #ffffff15;
+    }
+    .radio-title {
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      color: #ddc7a2;
+      letter-spacing: 0.4px;
+    }
+    .radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: space-between;
+    }
+    .radio-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+    }
+    .radio-option input[type="radio"] {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #f7b05e;
+      border-radius: 50%;
+      margin: 0 auto;
+      background: #2a1f32;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .radio-option input[type="radio"]:checked {
+      background: #f7b05e;
+      box-shadow: 0 0 12px #f7a53b;
+      border-color: #ffe0a8;
+    }
+    .radio-option label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #cbbd9e;
+    }
+
+    .response-box {
+      background: #0b0d14;
+      border-radius: 2rem;
+      padding: 1.8rem 1.5rem;
+      margin: 1.2rem 0 1.8rem;
+      border: 1px solid #ffb86c40;
+      box-shadow: inset 0 0 25px #00000050;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 110px;
+      word-break: break-word;
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.4;
+      background: linear-gradient(180deg, #181c28 0%, #0d0f17 100%);
+      color: #fae3bc;
+      text-shadow: 0 2px 6px black;
+      letter-spacing: 0.2px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      background: #2b2438;
+      border: none;
+      padding: 0.9rem 1.8rem;
+      border-radius: 3rem;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.4px;
+      color: #fadfae;
+      background: linear-gradient(145deg, #2f2840, #1b1624);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5), 0 0 0 1px #ad8b5c40;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.25s;
+      backdrop-filter: blur(5px);
+      text-transform: uppercase;
+    }
+    .btn:hover {
+      background: #3f3356;
+      box-shadow: 0 10px 20px #00000070, 0 0 0 1.5px #f7b05e;
+      color: #ffeecb;
+      transform: translateY(-2px);
+    }
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 3px 8px #00000080;
+    }
+    .copy-btn {
+      background: #f7b05e20;
+      border: 1px solid #f7b05e;
+    }
+
+    .counter-badge {
+      font-size: 0.8rem;
+      background: #ffd58c20;
+      padding: 0.15rem 0.8rem;
+      border-radius: 1rem;
+      margin-left: 0.3rem;
+    }
+
+    @media (max-width: 480px) {
+      .generator-card {
+        padding: 1.8rem 1.2rem;
+      }
+      .response-box {
+        font-size: 1.25rem;
+        padding: 1.5rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="generator-card">
+  <h1>
+    <span>🧌</span> Мем-ответ заказчику <span>🎭</span>
+  </h1>
+
+  <div class="slider-group">
+    <div class="slider-item">
+      <div class="slider-header"><span>😮‍💨 Заёбанность</span> <span id="tiredValue">7</span></div>
+      <input type="range" id="tiredSlider" min="1" max="10" value="7" step="1">
+    </div>
+    <div class="slider-item">
+      <div class="slider-header"><span>🔥 Задор</span> <span id="funValue">6</span></div>
+      <input type="range" id="funSlider" min="1" max="10" value="6" step="1">
+    </div>
+  </div>
+
+  <div class="radio-section">
+    <div class="radio-title">🤝 Важность сохранения отношений (1 — похер, 10 — критично)</div>
+    <div class="radio-row" id="relationRadioGroup">
+      <!-- radio кнопки генерируются js, но можно и статично, но для гибкости соберем -->
+    </div>
+  </div>
+
+  <div class="response-box" id="responseDisplay">
+    Нажми «Сгенерировать ответ»
+  </div>
+
+  <div class="buttons">
+    <button class="btn" id="generateBtn"><span>🎲</span> Сгенерировать</button>
+    <button class="btn copy-btn" id="copyBtn"><span>📋</span> Копировать</button>
+  </div>
+  <div style="text-align: right; margin-top: 0.8rem; font-size: 0.8rem; color: #ad9b7c;">
+    мемов в базе: <span id="memCount">112</span> 🗃️
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ------------------- БАЗА МЕМОВ (МИНИМУМ 100) -------------------
+    const MEME_PHRASES = [
+      // Классика рунета / заказчики
+      "Смотря какой фэбрик, смотря сколько дитэйлс", // женщина из видео
+      "Гаргулья, блять", // Гоген Солнцев
+      "Ты, по-моему, перепутал", // Паша Техник
+      "Денег нет, но вы держитесь",
+      "Это другое",
+      "Я устал, я ухожу",
+      "Хорошо, но недостаточно",
+      "На колу мочало, начинай сначала",
+      "И так сойдёт",
+      "Перфекционизм — зло, сдаём как есть",
+      "Клиент всегда мёртв... то есть прав",
+      "Покажи договор",
+      "Бюджет не резиновый",
+      "ТЗ не было, я художник, я так вижу",
+      "Выкатываю в прод, ловите баги",
+      "Работает — не трогай",
+      "Фича, не баг",
+      "Дизайн утверждён? нет? ну ок",
+      "Макет свёрстан на глаз",
+      "Правки после дедлайна — за отдельную плату",
+      "Бэкендер ушёл в запой",
+      "Сделаем красиво, но позже",
+      "Техдолг? нет, это архитектурная особенность",
+      "Вот вам рыба, остальное завтра",
+      "Всё пропало, шеф!",
+      "Кнопка «сделать хорошо» сломалась",
+      "Я в домике",
+      "А давайте созвон в 8 вечера",
+      "Это гениально, но переделываем",
+      "Сначала заплатите, потом поговорим",
+      "Сроки — миф древних греков",
+      "Дедлайн? слышал, но не видел",
+      "Код написан на коленке",
+      "Баг репорт принят, сочувствую",
+      "Тёмная тема спасёт мир",
+      "Скажите спасибо, что не Comic Sans",
+      "Я дизайнер, я так чувствую",
+      "Опять деплой в пятницу вечером",
+      "Горит? подожди, сейчас зелёнка",
+      "Ваш запрос противоречит законам физики",
+      "С вас 100500 рублей и нервные клетки",
+      "Это не баг, это пасхалка",
+      "Сделаем в следующей итерации",
+      "Вы хотели как в Pinterest, получите",
+      "Текст рыба, картинки заглушки",
+      "В макете было по-другому",
+      "Я просто верстальщик",
+      "Адаптив под iPhone 4 сделаем?",
+      "Кэш почистили?",
+      "У меня лапки",
+      "Без правок",
+      "Ну вот, опять",
+      "И где тут логика?",
+      "Бриф не читал, но осуждаю",
+      "Лучшее враг хорошего",
+      "Работает же",
+      "Сойдёт для сельской местности",
+      "Сделаю, но осуждаю",
+      "Ваш звонок очень важен для нас",
+      "Всё идёт по плану (нет)",
+      "Мамкин дизайнер",
+      "Опять двадцать пять",
+      "Давай без фанатизма",
+      "Как в макете, так и верстаю",
+      "Фронтэнд страдает",
+      "В бэкенде проблема, я не при делах",
+      "Сервер лёг, все в сад",
+      "Я всего лишь кнопку крашу",
+      "Готово на 95% (вечные 5%)",
+      "Будет готово вчера",
+      "Правки внесли, жду похвалы",
+      "Это ограничение платформы",
+      "С вас лайк и респект",
+      "Пиксель в пиксель не обещали",
+      "Ну тут дизайнер намудрил",
+      "Кому нужен этот попап?",
+      "Сначала тестировщики пусть проверят",
+      "Ну почему опять пятница",
+      "Показываю прототип, не кидайтесь тапками",
+      "Ваш каприз — мой кошмар",
+      "Красота требует жертв",
+      "Нам нужен ещё один спринт",
+      "Согласовано? нет? и не надо",
+      "Это эксперимент",
+      "Документация? не, не слышали",
+      "Логотип больше? ок, лови",
+      "Текст на три экрана влез",
+      "Мобильная версия плачет",
+      "Вы хотели креативно? держите",
+      "Креатифф за доплату",
+      "У меня кот на клавиатуре",
+      "Ваш фидбек услышан",
+      "Этого нет в ТЗ, значит не делаем",
+      "Лень — двигатель прогресса",
+      "Мы перезвоним (нет)",
+      "Техподдержка спит",
+      "API вернул 404, смысл жизни тоже",
+      "Делаем вид, что так и задумано",
+      "Деплойнул и уснул",
+      "Сделал на тяп-ляп",
+      "Главное чтобы работало",
+      "Прод продакшен",
+      // дополнительные для гарантии >100
+      "Клиент хотел как у всех, сделали уникально",
+      "Хотели лендинг за день? получите шедевр",
+      "Мы художники, мы так рисуем",
+      "Зато дёшево",
+      "Кнопка купить мигает",
+      "Я не слышу критику в свой адрес",
+      "Ваше ТЗ — мой кошмар",
+      "Бездушный дедлайн",
+      "Кто вообще придумал бриф?",
+      "Добавил анимацию, держитесь",
+      "С вами приятно иметь дело (нет)",
+      "Шрифты поехали, но стильно",
+      "Ну тут только переверстать",
+      "Виноват менеджер"
+    ];
+
+    // Убедимся что минимум 100, если вдруг меньше дополнить
+    while (MEME_PHRASES.length < 100) {
+      MEME_PHRASES.push("Мем #" + (MEME_PHRASES.length + 1) + " — заказчик доволен?");
+    }
+
+    // Элементы DOM
+    const tiredSlider = document.getElementById('tiredSlider');
+    const tiredValue = document.getElementById('tiredValue');
+    const funSlider = document.getElementById('funSlider');
+    const funValue = document.getElementById('funValue');
+    const relationRadioGroup = document.getElementById('relationRadioGroup');
+    const responseDisplay = document.getElementById('responseDisplay');
+    const generateBtn = document.getElementById('generateBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const memCountSpan = document.getElementById('memCount');
+
+    // Текущее значение отношений (1-10)
+    let relationImportance = 5; // дефолт
+
+    // Отображение количества мемов
+    memCountSpan.textContent = MEME_PHRASES.length;
+
+    // Генерация радио-кнопок 1-10
+    function buildRadioButtons() {
+      relationRadioGroup.innerHTML = '';
+      for (let i = 1; i <= 10; i++) {
+        const div = document.createElement('div');
+        div.className = 'radio-option';
+        
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'relation';
+        input.value = i;
+        input.id = `rel-${i}`;
+        if (i === relationImportance) input.checked = true;
+        
+        const label = document.createElement('label');
+        label.htmlFor = `rel-${i}`;
+        label.textContent = i;
+        
+        input.addEventListener('change', (e) => {
+          if (e.target.checked) {
+            relationImportance = parseInt(e.target.value, 10);
+          }
+        });
+        
+        div.appendChild(input);
+        div.appendChild(label);
+        relationRadioGroup.appendChild(div);
+      }
+    }
+
+    // Обновление отображения слайдеров
+    function updateSliderDisplay() {
+      tiredValue.textContent = tiredSlider.value;
+      funValue.textContent = funSlider.value;
+    }
+
+    tiredSlider.addEventListener('input', () => {
+      tiredValue.textContent = tiredSlider.value;
+    });
+    funSlider.addEventListener('input', () => {
+      funValue.textContent = funSlider.value;
+    });
+
+    // ---------- АЛГОРИТМ ВЫБОРА МЕМА ----------
+    function selectMemeByMood(tired, fun, relation) {
+      // tired 1-10, fun 1-10, relation 1-10
+      // Используем эвристики для распределения базы.
+      // Разделим массив на сегменты в зависимости от настроек.
+      // Создадим взвешенный выбор, чтобы подбирать подходящий по тону мем.
+
+      const total = MEME_PHRASES.length;
+      
+      // Нормализуем параметры для весов
+      // Заёбанность высокая -> больше циничных, уставших фраз
+      // Задор высокий -> более энергичные, дерзкие или абсурдные
+      // Отношения высокие -> более дипломатичные или вежливые мемы (насколько это возможно)
+      
+      // Присвоим каждому мему условные характеристики на основе индекса и эвристики
+      // Чтобы было разнообразно, используем динамическую оценку
+      
+      // Создадим массив с весами
+      const weights = MEME_PHRASES.map((phrase, idx) => {
+        // Используем хэш на основе индекса для стабильности, но с влиянием параметров
+        let baseWeight = 1.0;
+        
+        // Анализируем тональность фразы простыми ключевыми словами
+        const lower = phrase.toLowerCase();
+        
+        // Фактор заёбанности (tired): чем выше tired, тем больше ценим уставшие/циничные нотки
+        let tiredScore = 0;
+        if (lower.includes('устал') || lower.includes('ухожу') || lower.includes('лапки') || 
+            lower.includes('нет') || lower.includes('пропало') || lower.includes('кошмар') ||
+            lower.includes('опять') || lower.includes('плачет') || lower.includes('страдает') ||
+            lower.includes('запой') || lower.includes('сойдёт') || lower.includes('тяп-ляп')) {
+          tiredScore = 1.8;
+        } else if (lower.includes('хорошо') || lower.includes('красиво') || lower.includes('держитесь')) {
+          tiredScore = 0.9;
+        } else {
+          tiredScore = 1.2;
+        }
+        
+        // Фактор задора (fun): высокий задор = дерзость, юмор, абсурд
+        let funScore = 1.0;
+        if (lower.includes('блин') || lower.includes('блять') || lower.includes('гаргулья') ||
+            lower.includes('перепутал') || lower.includes('фэбрик') || lower.includes('дитэйлс') ||
+            lower.includes('мем') || lower.includes('креатив') || lower.includes('эксперимент') ||
+            lower.includes('пасхалка') || lower.includes('мамкин') || lower.includes('кошмар') ||
+            lower.includes('шедевр') || lower.includes('горит')) {
+          funScore = 1.9;
+        } else if (lower.includes('сделаем') || lower.includes('работает') || lower.includes('ок')) {
+          funScore = 1.3;
+        } else {
+          funScore = 1.1;
+        }
+        
+        // Фактор отношений: чем выше важность, тем менее агрессивные/токсичные фразы предпочтительны
+        let relationPenalty = 1.0;
+        const aggressiveTriggers = ['блять', 'перепутал', 'осуждаю', 'кошмар', 'устал', 'пропало', 
+                                   'шеф', 'запой', 'сдох', 'мертв', 'пизд', 'хер', 'фиг'];
+        let containsAggro = aggressiveTriggers.some(trigger => lower.includes(trigger));
+        // Если важность отношений высокая (8-10), сильно штрафуем агрессивные
+        if (relation >= 8 && containsAggro) {
+          relationPenalty = 0.25;
+        } else if (relation >= 6 && containsAggro) {
+          relationPenalty = 0.55;
+        } else if (relation <= 3) {
+          // Если пофиг на отношения, агрессивные даже приоритетнее
+          relationPenalty = containsAggro ? 2.2 : 1.1;
+        } else {
+          relationPenalty = containsAggro ? 0.9 : 1.2;
+        }
+        
+        // Комбинируем: влияние заёбанности и задора зависит от положения ползунков
+        const tiredInfluence = (tired / 10) * 2.0; // от 0.2 до 2.0
+        const funInfluence = (fun / 10) * 2.2;
+        
+        const tiredWeight = Math.pow(tiredScore, tiredInfluence);
+        const funWeight = Math.pow(funScore, funInfluence);
+        
+        // Финальный вес = базовая * усталость * задор * отношения
+        let finalWeight = baseWeight * tiredWeight * funWeight * relationPenalty;
+        
+        // Небольшая случайная дельта для разнообразия (на основе индекса)
+        const pseudoRandom = ((idx * 7 + 13) % 100) / 100; // 0..0.99
+        finalWeight *= (0.7 + pseudoRandom * 0.6);
+        
+        return Math.max(0.01, finalWeight);
+      });
+
+      // Выбор по весам (взвешенный случайный выбор)
+      const totalWeight = weights.reduce((sum, w) => sum + w, 0);
+      let randomThreshold = Math.random() * totalWeight;
+      
+      for (let i = 0; i < MEME_PHRASES.length; i++) {
+        randomThreshold -= weights[i];
+        if (randomThreshold <= 0) {
+          return MEME_PHRASES[i];
+        }
+      }
+      // fallback
+      return MEME_PHRASES[MEME_PHRASES.length-1];
+    }
+
+    function generateResponse() {
+      const tired = parseInt(tiredSlider.value, 10);
+      const fun = parseInt(funSlider.value, 10);
+      const rel = relationImportance;
+      
+      const meme = selectMemeByMood(tired, fun, rel);
+      responseDisplay.textContent = meme;
+    }
+
+    // Копирование в буфер обмена
+    async function copyToClipboard() {
+      const text = responseDisplay.textContent;
+      if (!text || text === 'Нажми «Сгенерировать ответ»') {
+        alert('Сначала сгенерируй мемный ответ!');
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        // Визуальная обратная связь
+        copyBtn.textContent = '✅ Скопировано!';
+        setTimeout(() => {
+          copyBtn.innerHTML = '<span>📋</span> Копировать';
+        }, 1800);
+      } catch (err) {
+        alert('Не удалось скопировать: ' + err);
+      }
+    }
+
+    // Инициализация и слушатели
+    buildRadioButtons();
+    updateSliderDisplay();
+    
+    // При первой загрузке сгенерировать случайный ответ
+    generateResponse();
+
+    generateBtn.addEventListener('click', generateResponse);
+    copyBtn.addEventListener('click', copyToClipboard);
+
+    // Дополнительно: если меняют радио, можно перегенерировать (опционально)
+    // для удобства добавим автоматическую регенерацию при изменении радио?
+    // Оставим как ручной вызов, но можно сделать лёгкий намёк.
+    document.querySelectorAll('input[name="relation"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        // мягко предлагаем нажать generate, но можно и авто, однако по ТЗ явно не требуется авто.
+        // Для UX немного подсветим кнопку. Ничего не ломаем.
+        generateBtn.style.boxShadow = '0 0 18px #f7b05e';
+        setTimeout(() => {
+          generateBtn.style.boxShadow = '';
+        }, 600);
+      });
+    });
+
+    // Также подсветка при движении слайдеров
+    [tiredSlider, funSlider].forEach(sl => {
+      sl.addEventListener('input', () => {
+        generateBtn.style.boxShadow = '0 0 14px #f7a53b';
+        setTimeout(() => {
+          generateBtn.style.boxShadow = '';
+        }, 500);
+      });
+    });
+
+  })();
+</script>
+</body>
+</html>
